@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Clock</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#0a0a0a;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:'Share Tech Mono',monospace}
+  .clock-wrap{text-align:center}
+  .time{font-size:clamp(4rem,15vw,10rem);color:#00ff9d;text-shadow:0 0 20px #00ff9d,0 0 60px #00ff9d44;letter-spacing:8px;line-height:1}
+  .date{color:#00ff9d88;font-size:1.2rem;letter-spacing:6px;margin-top:16px;text-transform:uppercase}
+  .colon{animation:blink 1s step-end infinite}
+  @keyframes blink{50%{opacity:0}}
+  .scanline{position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,255,157,0.03) 2px,rgba(0,255,157,0.03) 4px);pointer-events:none}
+</style>
+</head>
+<body>
+<div class="scanline"></div>
+<div class="clock-wrap">
+  <div class="time" id="time">00<span class="colon">:</span>00<span class="colon">:</span>00</div>
+  <div class="date" id="date">---</div>
+</div>
+<script>
+function update(){
+  const n=new Date();
+  const h=String(n.getHours()).padStart(2,'0');
+  const m=String(n.getMinutes()).padStart(2,'0');
+  const s=String(n.getSeconds()).padStart(2,'0');
+  document.getElementById('time').innerHTML=`${h}<span class="colon">:</span>${m}<span class="colon">:</span>${s}`;
+  const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('date').textContent=`${days[n.getDay()]} — ${n.getDate()} ${months[n.getMonth()]} ${n.getFullYear()}`;
+}
+update();setInterval(update,1000);
+</script>
+</body>
+</html>
